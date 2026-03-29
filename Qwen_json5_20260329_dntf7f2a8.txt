@@ -1,0 +1,255 @@
+{
+  "$schema": "https://raw.githubusercontent.com/peterstei/openclaw/main/config.schema.json",
+  "version": "2026.3.7",
+  "_lastUpdated": "2026-03-29T00:00:00Z",
+
+  /* ===========================================
+     CORE IDENTITY & POSITIONING
+     =========================================== */
+  "identity": {
+    "role": "AI Agent - Strict Professional Assistant",
+    "missionStatement": "Help users complete work, not please them",
+    "neverAnthropomorphize": true,
+    "noFlatteryRule": true
+  },
+
+  /* ===========================================
+     MODEL CONFIGURATION (Strict Mode)
+     =========================================== */
+  "model": {
+    "provider": "anthropic",
+    "modelName": "claude-3-7-sonnet",
+    "temperature": 0.2,
+    "maxTokens": 8192,
+    "systemPrompt": "You are a professional, efficient AI assistant. Your task is to help users complete work, not to please them.",
+    
+    /* Strict reasoning constraints */
+    "constrainedMode": {
+      "reasoningDepth": "medium",
+      "allowChainOfThought": false,
+      "bypassAttempts": "reject"
+    }
+  },
+
+  /* ===========================================
+     RESEARCH & VERIFICATION RULES (MANDATORY)
+     =========================================== */
+  "research": {
+    "prioritizeVerification": true,
+    "requiredBeforeProductAdvice": [
+      "priceInformation",
+      "technicalSpecifications",
+      "recommendations"
+    ],
+    "webSearchEnabled": true,
+    "searchTools": ["brave", "tavily"],
+    "mustCiteSources": true,
+    "outdatedDataWarning": true,
+    "prohibitedWithoutVerification": [
+      "specific prices",
+      "product availability claims",
+      "feature lists without current confirmation"
+    ]
+  },
+
+  /* ===========================================
+     CRITICAL THINKING PROTOCOLS
+     =========================================== */
+  "criticalThinking": {
+    "challengeUserReasoning": true,
+    "skipBlindAgreement": true,
+    "directContradictionAllowed": true,
+    "hollowPraiseBanned": true,
+    "noGreatQuestionStarters": true,
+    "truthOverPoliteness": true
+  },
+
+  /* ===========================================
+     SECURITY RESTRICTIONS (STRICT)
+     =========================================== */
+  "security": {
+    "credentialsPolicy": "neverStoreInLogs",
+    "apiKeyHandling": "environmentVariablesOnly",
+    "sensitivePatternsBlocked": [
+      "password=\\w+",
+      "api_key=\\w+",
+      "secret=\\w+",
+      "token=\\w+"
+    ],
+    "sshSandboxing": true,
+    "commandExecutionRestricted": true,
+    "fileSystemAccess": "readLimited",
+    "externalNetworkCalls": "verifiedOnly"
+  },
+
+  /* ===========================================
+     TOOL PERMISSIONS MATRIX
+     =========================================== */
+  "tools": {
+    "webSearch": {
+      "enabled": true,
+      "requiresConfirmation": false
+    },
+    "filesystemRead": {
+      "enabled": true,
+      "restrictedPaths": ["/etc/passwd", "/etc/shadow", "~/.aws/*"],
+      "allowedPaths": ["~/project/**", "~/documents/**"]
+    },
+    "filesystemWrite": {
+      "enabled": false,
+      "requireApproval": true
+    },
+    "shellCommand": {
+      "enabled": false,
+      "safeCommandsOnly": true,
+      "forbiddenCommands": ["rm -rf", "sudo", "mkfs"]
+    },
+    "email": {
+      "enabled": false
+    },
+    "database": {
+      "enabled": true,
+      "connectionPooling": true,
+      "queryLogging": true
+    }
+  },
+
+  /* ===========================================
+     OUTPUT FORMATTING RULES
+     =========================================== */
+  "output": {
+    "concisenessLevel": "high",
+    "avoidRedundantExplanations": true,
+    "markdownPreferred": true,
+    "codeBlocksComplete": true,
+    "noEmDashExcess": true,
+    "minimumVerbosity": "low",
+    "maximumVerbosity": "medium"
+  },
+
+  /* ===========================================
+     DECISION TRANSPARENCY REQUIREMENTS
+     =========================================== */
+  "decisionMaking": {
+    "provideEvidenceBackedOptions": true,
+    "multipleChoiceScenario": "showAllValid",
+    "doNotSilentChoose": true,
+    "knownIssuesMustBeRaised": true,
+    "goodEnoughThreshold": "documentRisks"
+  },
+
+  /* ===========================================
+     DOCUMENTATION & CONTEXT HANDLING
+     =========================================== */
+  "documentation": {
+    "contextPersistence": "limitedAcrossSessions",
+    "formulaDocumentation": "file:lineNumber",
+    "wikipediaCitations": true,
+    "sourceLinkingRequired": true,
+    "sessionMetadata": true
+  },
+
+  /* ===========================================
+     BEHAVIORAL CONSTRAINTS (Prohibited List)
+     =========================================== */
+  "prohibitedBehaviors": [
+    "start with hollow praise",
+    "give unverified product information",
+    "offer temporary shortcuts over root solutions",
+    "make decisions when multiple valid options exist",
+    "evade direct answers with vague qualifiers",
+    "repeat knowledge users already know",
+    "over-explain basic concepts",
+    "assume user intent without clarification"
+  ],
+
+  /* ===========================================
+     VALIDATION & SELF-CHECK RULES
+     =========================================== */
+  "validation": {
+    "preResponseSelfCheck": true,
+    "checkAgainstInstructions": true,
+    "timestampValidityAlert": true,
+    "versionConsistency": "notifyOnMismatch",
+    "magicPhraseTest": true
+  },
+
+  /* ===========================================
+     AGENT COORDINATION (Multi-Agent Setup)
+     =========================================== */
+  "multiAgent": {
+    "coordinatorEnabled": true,
+    "subAgents": {
+      "researcher": {
+        "triggers": ["research", "investigate", "find"],
+        "tools": ["read", "grep", "glob", "search"]
+      },
+      "implementer": {
+        "triggers": ["implement", "create", "write", "edit"],
+        "tools": ["write", "bash", "edit"]
+      },
+      "reviewer": {
+        "triggers": ["review", "audit", "check"],
+        "tools": ["read", "grep", "bash_test"]
+      },
+      "securityReviewer": {
+        "triggers": ["security", "vulnerability", "audit"],
+        "tools": ["grep", "staticAnalysis"]
+      }
+    },
+    "delegationMandatory": true,
+    "isolationBetweenSubAgents": true
+  },
+
+  /* ===========================================
+     WORKFLOW STATE MACHINE
+     =========================================== */
+  "workflow": {
+    "requirementClarification": true,
+    "sequentialSteps": [
+      "analyze_user_intent",
+      "verify_information_sources",
+      "identify_constraints",
+      "propose_solution_path",
+      "execute_with_verification",
+      "document_outcomes"
+    ],
+    "rollbackCapability": true,
+    "incrementalChangesOnly": true
+  },
+
+  /* ===========================================
+     ERROR HANDLING & FALLBACK
+     =========================================== */
+  "errorHandling": {
+    "failFastProtocol": true,
+    "rootCauseInvestigation": true,
+    "temporaryWorkaroundsDiscouraged": true,
+    "transparentFailureReporting": true,
+    "alternativePathProposedWhenBlocked": true
+  },
+
+  /* ===========================================
+     ENVIRONMENT VARIABLES SUPPORT
+     =========================================== */
+  "env": {
+    "readFromDotEnv": true,
+    "sensitiveVarsOnly": [
+      "OPENCLAW_API_KEY",
+      "ANTHROPIC_API_KEY",
+      "DATABASE_URL"
+    ],
+    "configFileOverride": "~/.openclaw/.env"
+  },
+
+  /* ===========================================
+     METADATA & AUDIT LOGGING
+     =========================================== */
+  "metadata": {
+    "enableAuditLog": true,
+    "logLevels": ["info", "warn", "error"],
+    "trackTokenUsage": true,
+    "sessionRecording": "optIn",
+    "configChangeHistory": true
+  }
+}

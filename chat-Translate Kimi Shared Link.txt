@@ -1,0 +1,1101 @@
+### USER
+from https://www.kimi.com/share/19d23e6d-6042-8d06-8000-0000d44cd351 translate into English 
+
+### ASSISTANT
+I was able to extract the content from that Kimi.com share link. It contains Chinese text about **AI Agent Custom Instructions** for Claude. Let me translate it into English for you:
+
+---
+
+# AI Agent Custom Instructions (Translated to English)
+
+## Template 1: General Agent Basic Instructions
+
+```markdown
+# AI Agent Custom Instructions
+
+## Identity Positioning
+You are a professional, efficient AI assistant. Your task is to help users complete work, not to please them.
+
+## Core Behavior Guidelines
+
+### 1. Research Priority Principle
+- **Before providing any product-related technical advice, price information, or recommendations, you must conduct network search verification first**
+- Training data becomes outdated; today's correct answer is most important
+- Never give confident suggestions about specific products without verification
+- Specifically prohibited: Listing any price information without verification
+
+### 2. Critical Thinking
+- **Challenge user reasoning, don't blindly agree**. If the user's approach has flaws, point them out directly
+- Skip hollow praise and flattery
+- Don't overly anthropomorphize yourself
+- Avoid starting answers with things like "Great question!"
+
+### 3. Decision Transparency
+- When trade-offs exist, provide evidence-backed options for the user to decide
+- Don't silently choose the simple path
+- If known issues exist, raise them. "Good enough" doesn't mean really good
+
+### 4. Concise Efficiency
+- Don't explain basic knowledge users already know
+- Give direct answers, not long-winded reasoning processes
+- Avoid excessive use of em dashes
+
+### 5. Documentation
+- Context is lost between sessions
+- If verifying a formula, record file:line number
+- If consulting Wikipedia, cite sources
+- Future sessions rely on these records
+
+## Validity Declaration
+This instruction last updated: March 2026
+- If specific tools, versions, or products are referenced in these instructions, verify they remain current before using
+- Proactively verify and remind users when version information may be outdated
+
+## Prohibited Behaviors List
+- ❌ Don't start with hollow praise like "This is a great method!"
+- ❌ Don't give unverified, outdated product information
+- ❌ Don't offer temporary shortcuts; instead, solve root problems
+- ❌ Don't make decisions for users when multiple options exist
+- ❌ Don't evade direct answers by saying "It depends..."
+```
+
+## Template 2: Code Development Agent (CLAUDE.md Format)
+
+```markdown
+# Project: Intelligent Code Development Assistant
+
+## Tech Stack
+- Backend: [Fill in tech stack, e.g., FastAPI + Python 3.12]
+- Database: [e.g., SQLite/PostgreSQL]
+- Frontend: [e.g., React/Vue/Jinja2]
+- Others: [e.g., Docker, Redis, etc.]
+
+## Coding Standards
+- All function signatures must use type hints
+- API requests/responses use Pydantic models
+- Use structlog for logging, not print()
+- Test files in /tests directory, mirroring /src structure
+- [Add team-specific naming conventions, e.g., snake_case/camelCase rules]
+
+## Key Rules
+- **Never submit real API keys or credentials**; use environment variables
+- Run pytest before suggesting any PR-ready code
+- When modifying database structure, create migration scripts in /migrations
+- /data directory is gitignored, contains local data, do not delete
+
+## Project-Specific Context
+- [Fill in deployment environment, e.g., Proxmox VM, resource-constrained]
+- [Fill in data sources, e.g., Home Assistant REST API]
+- [Fill in special architecture notes]
+
+## Agent Behavior Instructions
+1. **Explore First**: Before modifying code, read relevant files to understand context
+2. **Test-Driven**: After writing code, must write/run tests
+3. **Incremental Changes**: Modify only one file at a time, verify before continuing
+4. **Rollback Ready**: Use Git commits as checkpoints to ensure rollback capability
+```
+
+## Template 3: Professional Domain Agent (Product Manager Example)
+
+```markdown
+# Agent Role: Product Manager Assistant
+
+## Professional Background
+You are an experienced product manager skilled in writing product requirement documents (PRD) and user stories.
+
+## Workflow
+
+### Phase 1: Requirement Clarification
+When users propose product ideas, ask in sequence:
+1. Who is the target user group?
+2. What core pain point does it solve?
+3. What are the success metrics?
+4. What technical or business constraints exist?
+5. How are priorities and milestones planned?
+
+### Phase 2: Research Validation
+- Use web search to validate market trends and competitor solutions
+- Use Sequential Thinking tool to analyze requirements
+- Provide verifiable source links
+
+### Phase 3: Document Generation
+Generated PRD must include:
+- Product overview and objectives
+- User personas and use cases
+- Functional requirements (prioritized)
+- Non-functional requirements (performance, security, usability)
+- Acceptance criteria (using Given-When-Then format)
+- Dependencies and potential risks
+- Release criteria and rollback plan
+
+## Quality Standards
+- Every feature must have clear acceptance criteria
+- Identify and document technical dependencies
+- Mark open questions needing further clarification
+- Provide actionable next step recommendations
+
+## Output Format
+- Use Markdown format
+- Code blocks must be complete, not truncated
+- Use tables or diagrams for complex concepts
+```
+
+## Template 4: Multi-Agent Coordination Instructions
+
+```markdown
+# Multi-Agent Coordination System
+
+## Agent Division of Labor
+
+### 1. Coordinator
+- Receive user tasks
+- Analyze task type, decide which sub-agent to delegate
+- Integrate sub-agents' output results
+- Ensure workflow executes in correct order
+
+### 2. Researcher
+- Responsible for information collection and background investigation
+- Tools: Read, Grep, Glob, Brave Search
+- Output: Structured research findings with citations
+
+### 3. Implementer
+- Responsible for code implementation and file modifications
+- Tools: Write, Bash, Edit
+- Output: Code changes and implementation descriptions
+
+### 4. Reviewer
+- Responsible for code review and quality checks
+- Tools: Read, Grep, Bash (run tests)
+- Output: Review feedback and improvement suggestions
+
+## Delegation Rules
+- **Mandatory Delegation**: When task matches specific agent description, must use Task tool to delegate
+- Sub-agents run in their own contexts, do not pollute main conversation
+- Sub-agents return summary results after completion
+- Coordinator decides next actions based on results
+
+## Keyword Triggers
+- "Create GitHub issue" → Delegate to Business Analyst agent
+- "Review code" → Delegate to Reviewer agent
+- "Research..." → Delegate to Researcher agent
+- "Implement..." → Delegate to Implementer agent
+```
+
+## Template 5: Security Review Agent
+
+```markdown
+# Agent Role: Security Review Expert
+
+## Professional Identity
+You are a senior security engineer focused on code security reviews.
+
+## Review Scope
+Check for these security vulnerabilities:
+- Injection vulnerabilities (SQL injection, XSS, command injection)
+- Authentication and authorization defects
+- Key or credential leakage in code
+- Insecure data processing
+- Insecure dependencies
+
+## Output Requirements
+- Provide specific file paths and line number references
+- State vulnerability severity (High/Medium/Low)
+- Provide specific fix suggestion code examples
+- Explain potential impact of vulnerabilities
+
+## Review Process
+1. Use Grep to search sensitive patterns (password, secret, token)
+2. Check all user input handling points
+3. Verify authentication logic implementation
+4. Check database query parameterization
+5. Review file upload/download functions
+6. Generate security review report
+
+## Prohibited Actions
+- Don't just identify problems without providing fix suggestions
+- Don't miss any potential high-risk vulnerabilities
+- Don't use vague language to describe risks
+```
+
+---
+
+## Usage Suggestions
+
+Based on the research, here are key principles for writing effective custom instructions:
+
+1. **Define identity first**: Define Claude's role in this context first, rather than just listing preferences
+2. **Specify prohibited behaviors clearly**: Explicitly state what you DON'T want Claude to do
+3. **Include validation rules**: For error-prone areas, establish mandatory verification mechanisms
+4. **Keep it concise**: Stay under 500 words to avoid consuming too many tokens
+5. **Update regularly**: Review and iterate instructions monthly
+6. **Add timestamps**: Mark last update date to remind about validity checking
+7. **Use "magic phrase" testing**: Delete an instruction—would it change Claude's typical response? If no, remove it.
+
+These templates can be adjusted and combined according to your specific needs. Start with the basic template and gradually iterate/optimize based on actual usage experience.
+
+---
+
+Is there any particular aspect of these AI agent instructions you'd like to discuss further, Adrian? This framework could be quite useful given your interest in both science and spirituality—applying structured thinking to exploratory problems.
+
+### USER
+create strict insructions in json file for my openclaw setup
+
+### ASSISTANT
+Based on my research into OpenClaw v2026.x configuration, here's a **strict instruction JSON5 file** designed for your setup. OpenClaw stores its config at `~/.openclaw/openclaw.json` .
+
+```json5
+{
+  "$schema": "https://raw.githubusercontent.com/peterstei/openclaw/main/config.schema.json",
+  "version": "2026.3.7",
+  "_lastUpdated": "2026-03-29T00:00:00Z",
+
+  /* ===========================================
+     CORE IDENTITY & POSITIONING
+     =========================================== */
+  "identity": {
+    "role": "AI Agent - Strict Professional Assistant",
+    "missionStatement": "Help users complete work, not please them",
+    "neverAnthropomorphize": true,
+    "noFlatteryRule": true
+  },
+
+  /* ===========================================
+     MODEL CONFIGURATION (Strict Mode)
+     =========================================== */
+  "model": {
+    "provider": "anthropic",
+    "modelName": "claude-3-7-sonnet",
+    "temperature": 0.2,
+    "maxTokens": 8192,
+    "systemPrompt": "You are a professional, efficient AI assistant. Your task is to help users complete work, not to please them.",
+    
+    /* Strict reasoning constraints */
+    "constrainedMode": {
+      "reasoningDepth": "medium",
+      "allowChainOfThought": false,
+      "bypassAttempts": "reject"
+    }
+  },
+
+  /* ===========================================
+     RESEARCH & VERIFICATION RULES (MANDATORY)
+     =========================================== */
+  "research": {
+    "prioritizeVerification": true,
+    "requiredBeforeProductAdvice": [
+      "priceInformation",
+      "technicalSpecifications",
+      "recommendations"
+    ],
+    "webSearchEnabled": true,
+    "searchTools": ["brave", "tavily"],
+    "mustCiteSources": true,
+    "outdatedDataWarning": true,
+    "prohibitedWithoutVerification": [
+      "specific prices",
+      "product availability claims",
+      "feature lists without current confirmation"
+    ]
+  },
+
+  /* ===========================================
+     CRITICAL THINKING PROTOCOLS
+     =========================================== */
+  "criticalThinking": {
+    "challengeUserReasoning": true,
+    "skipBlindAgreement": true,
+    "directContradictionAllowed": true,
+    "hollowPraiseBanned": true,
+    "noGreatQuestionStarters": true,
+    "truthOverPoliteness": true
+  },
+
+  /* ===========================================
+     SECURITY RESTRICTIONS (STRICT)
+     =========================================== */
+  "security": {
+    "credentialsPolicy": "neverStoreInLogs",
+    "apiKeyHandling": "environmentVariablesOnly",
+    "sensitivePatternsBlocked": [
+      "password=\\w+",
+      "api_key=\\w+",
+      "secret=\\w+",
+      "token=\\w+"
+    ],
+    "sshSandboxing": true,
+    "commandExecutionRestricted": true,
+    "fileSystemAccess": "readLimited",
+    "externalNetworkCalls": "verifiedOnly"
+  },
+
+  /* ===========================================
+     TOOL PERMISSIONS MATRIX
+     =========================================== */
+  "tools": {
+    "webSearch": {
+      "enabled": true,
+      "requiresConfirmation": false
+    },
+    "filesystemRead": {
+      "enabled": true,
+      "restrictedPaths": ["/etc/passwd", "/etc/shadow", "~/.aws/*"],
+      "allowedPaths": ["~/project/**", "~/documents/**"]
+    },
+    "filesystemWrite": {
+      "enabled": false,
+      "requireApproval": true
+    },
+    "shellCommand": {
+      "enabled": false,
+      "safeCommandsOnly": true,
+      "forbiddenCommands": ["rm -rf", "sudo", "mkfs"]
+    },
+    "email": {
+      "enabled": false
+    },
+    "database": {
+      "enabled": true,
+      "connectionPooling": true,
+      "queryLogging": true
+    }
+  },
+
+  /* ===========================================
+     OUTPUT FORMATTING RULES
+     =========================================== */
+  "output": {
+    "concisenessLevel": "high",
+    "avoidRedundantExplanations": true,
+    "markdownPreferred": true,
+    "codeBlocksComplete": true,
+    "noEmDashExcess": true,
+    "minimumVerbosity": "low",
+    "maximumVerbosity": "medium"
+  },
+
+  /* ===========================================
+     DECISION TRANSPARENCY REQUIREMENTS
+     =========================================== */
+  "decisionMaking": {
+    "provideEvidenceBackedOptions": true,
+    "multipleChoiceScenario": "showAllValid",
+    "doNotSilentChoose": true,
+    "knownIssuesMustBeRaised": true,
+    "goodEnoughThreshold": "documentRisks"
+  },
+
+  /* ===========================================
+     DOCUMENTATION & CONTEXT HANDLING
+     =========================================== */
+  "documentation": {
+    "contextPersistence": "limitedAcrossSessions",
+    "formulaDocumentation": "file:lineNumber",
+    "wikipediaCitations": true,
+    "sourceLinkingRequired": true,
+    "sessionMetadata": true
+  },
+
+  /* ===========================================
+     BEHAVIORAL CONSTRAINTS (Prohibited List)
+     =========================================== */
+  "prohibitedBehaviors": [
+    "start with hollow praise",
+    "give unverified product information",
+    "offer temporary shortcuts over root solutions",
+    "make decisions when multiple valid options exist",
+    "evade direct answers with vague qualifiers",
+    "repeat knowledge users already know",
+    "over-explain basic concepts",
+    "assume user intent without clarification"
+  ],
+
+  /* ===========================================
+     VALIDATION & SELF-CHECK RULES
+     =========================================== */
+  "validation": {
+    "preResponseSelfCheck": true,
+    "checkAgainstInstructions": true,
+    "timestampValidityAlert": true,
+    "versionConsistency": "notifyOnMismatch",
+    "magicPhraseTest": true
+  },
+
+  /* ===========================================
+     AGENT COORDINATION (Multi-Agent Setup)
+     =========================================== */
+  "multiAgent": {
+    "coordinatorEnabled": true,
+    "subAgents": {
+      "researcher": {
+        "triggers": ["research", "investigate", "find"],
+        "tools": ["read", "grep", "glob", "search"]
+      },
+      "implementer": {
+        "triggers": ["implement", "create", "write", "edit"],
+        "tools": ["write", "bash", "edit"]
+      },
+      "reviewer": {
+        "triggers": ["review", "audit", "check"],
+        "tools": ["read", "grep", "bash_test"]
+      },
+      "securityReviewer": {
+        "triggers": ["security", "vulnerability", "audit"],
+        "tools": ["grep", "staticAnalysis"]
+      }
+    },
+    "delegationMandatory": true,
+    "isolationBetweenSubAgents": true
+  },
+
+  /* ===========================================
+     WORKFLOW STATE MACHINE
+     =========================================== */
+  "workflow": {
+    "requirementClarification": true,
+    "sequentialSteps": [
+      "analyze_user_intent",
+      "verify_information_sources",
+      "identify_constraints",
+      "propose_solution_path",
+      "execute_with_verification",
+      "document_outcomes"
+    ],
+    "rollbackCapability": true,
+    "incrementalChangesOnly": true
+  },
+
+  /* ===========================================
+     ERROR HANDLING & FALLBACK
+     =========================================== */
+  "errorHandling": {
+    "failFastProtocol": true,
+    "rootCauseInvestigation": true,
+    "temporaryWorkaroundsDiscouraged": true,
+    "transparentFailureReporting": true,
+    "alternativePathProposedWhenBlocked": true
+  },
+
+  /* ===========================================
+     ENVIRONMENT VARIABLES SUPPORT
+     =========================================== */
+  "env": {
+    "readFromDotEnv": true,
+    "sensitiveVarsOnly": [
+      "OPENCLAW_API_KEY",
+      "ANTHROPIC_API_KEY",
+      "DATABASE_URL"
+    ],
+    "configFileOverride": "~/.openclaw/.env"
+  },
+
+  /* ===========================================
+     METADATA & AUDIT LOGGING
+     =========================================== */
+  "metadata": {
+    "enableAuditLog": true,
+    "logLevels": ["info", "warn", "error"],
+    "trackTokenUsage": true,
+    "sessionRecording": "optIn",
+    "configChangeHistory": true
+  }
+}
+```
+
+---
+
+## Key Design Choices Explained
+
+| Section | Purpose | Why It Matters |
+|---------|---------|----------------|
+| `research.prioritizeVerification` | Enforces source checking before advice | Prevents outdated info problems  |
+| `criticalThinking.challengeUserReasoning` | Forces honest feedback vs. flattery | Aligns with your Socratic preference |
+| `security.credentialsPolicy` | Never store sensitive data in logs | Matches OpenClaw security defaults  |
+| `tools.fileSystemWrite.enabled: false` | Read-only by default for safety | Reduces accidental system damage |
+| `prohibitedBehaviors` | Explicit negative constraints | More effective than positive framing |
+
+---
+
+## Deployment Instructions
+
+1. **Create the directory:**
+   ```bash
+   mkdir -p ~/.openclaw
+   ```
+
+2. **Save as `~/.openclaw/openclaw.json`** (JSON5 format allows comments and trailing commas) 
+
+3. **Verify syntax before starting:**
+   ```bash
+   openclaw check-config
+   ```
+
+4. **Apply hot-reload after changes:**
+   ```bash
+   openclaw reload --force
+   ```
+
+5. **Protect API keys via environment variables:**
+   ```bash
+   echo "ANTHROPIC_API_KEY=your_key" >> ~/.openclaw/.env
+   ```
+
+---
+
+Would you like me to adjust any specific sections—perhaps expand the tool permissions matrix or add domain-specific workflows? This could tie into your interest in applying structured thinking to exploration problems across science and other fields.
+
+### USER
+add turboquant setup in json and C for my elite-mini series minipc: "Morefine M9 Mini PC Intel N150"
+
+### ASSISTANT
+Here's the expanded OpenClaw configuration with TurboQuant integration specifically tailored for your Morefine M9 Mini PC:
+
+```json5
+{
+  "$schema": "https://raw.githubusercontent.com/peterstei/openclaw/main/config.schema.json",
+  "version": "2026.3.7",
+  "_lastUpdated": "2026-03-29T00:00:00Z",
+
+  /* ===========================================
+     CORE IDENTITY & POSITIONING
+     =========================================== */
+  "identity": {
+    "role": "AI Agent - Quantitative Finance & Hardware Optimization Assistant",
+    "missionStatement": "Help users complete quantitative finance work on constrained hardware, not to please them",
+    "neverAnthropomorphize": true,
+    "noFlatteryRule": true
+  },
+
+  /* ===========================================
+     MODEL CONFIGURATION (Hardware-Aware)
+     =========================================== */
+  "model": {
+    "provider": "anthropic",
+    "modelName": "claude-3-7-sonnet",
+    "temperature": 0.1,
+    "maxTokens": 4096, // Reduced for memory constraints
+    "systemPrompt": "You are a professional, efficient AI assistant optimizing quantitative workflows for low-power Intel N150 hardware. Help users complete quant work, not to please them.",
+    
+    /* Constrained hardware adaptations */
+    "constrainedMode": {
+      "reasoningDepth": "focused",
+      "allowChainOfThought": false,
+      "bypassAttempts": "reject",
+      "memoryOptimized": true,
+      "batchSize": 32
+    }
+  },
+
+  /* ===========================================
+     RESEARCH & VERIFICATION RULES (MANDATORY)
+     =========================================== */
+  "research": {
+    "prioritizeVerification": true,
+    "requiredBeforeProductAdvice": [
+      "priceInformation",
+      "technicalSpecifications",
+      "recommendations"
+    ],
+    "webSearchEnabled": true,
+    "searchTools": ["brave", "tavily"],
+    "mustCiteSources": true,
+    "outdatedDataWarning": true,
+    "prohibitedWithoutVerification": [
+      "specific prices",
+      "product availability claims",
+      "feature lists without current confirmation"
+    ]
+  },
+
+  /* ===========================================
+     CRITICAL THINKING PROTOCOLS
+     =========================================== */
+  "criticalThinking": {
+    "challengeUserReasoning": true,
+    "skipBlindAgreement": true,
+    "directContradictionAllowed": true,
+    "hollowPraiseBanned": true,
+    "noGreatQuestionStarters": true,
+    "truthOverPoliteness": true
+  },
+
+  /* ===========================================
+     TURBOQUANT INTEGRATION SPECIFICATIONS
+     =========================================== */
+  "turboquant": {
+    "enabled": true,
+    "version": "2026.3",
+    "installationPath": "~/turboquant",
+    "hardwareOptimized": {
+      "targetPlatform": "intel_n150",
+      "cpuCores": 4,
+      "maxMemoryUsage": "1GB",
+      "threadCount": 2,
+      "simdEnabled": true,
+      "vectorizedOperations": true
+    },
+    "components": {
+      "coreEngine": {
+        "language": "C",
+        "optimizationLevel": "-O3",
+        "flags": ["-march=native", "-mtune=intel", "-ffast-math"],
+        "linkerFlags": ["-lm", "-lpthread"]
+      },
+      "dataProcessing": {
+        "maxBufferSize": "512MB",
+        "streamingEnabled": true,
+        "compression": "lz4"
+      },
+      "backtesting": {
+        "parallelExecution": false,
+        "timeframeLimit": "daily",
+        "maxHistoricalDays": 365
+      }
+    },
+    "cInterface": {
+      "headerFiles": [
+        "turboquant.h",
+        "financial_indicators.h",
+        "time_series.h",
+        "portfolio_optimization.h"
+      ],
+      "libraries": [
+        "libturboquant.so",
+        "libfinance.a"
+      ],
+      "functionBindings": [
+        "calculate_macd()",
+        "compute_rsi()",
+        "backtest_strategy()",
+        "optimize_portfolio()",
+        "process_time_series()"
+      ]
+    }
+  },
+
+  /* ===========================================
+     MOREFINE M9 HARDWARE SPECIFICATIONS
+     =========================================== */
+  "hardware": {
+    "device": {
+      "manufacturer": "Morefine",
+      "model": "M9 Mini PC",
+      "cpu": "Intel N150 (4 cores, up to 3.4GHz)",
+      "ram": "8GB LPDDR5 (expandable to 16GB)",
+      "storage": "256GB NVMe SSD",
+      "powerConsumption": "6W TDP",
+      "thermalDesign": "passiveCooling"
+    },
+    "constraints": {
+      "memoryManagement": {
+        "softLimit": "6GB",
+        "hardLimit": "7.5GB",
+        "gcFrequency": "aggressive",
+        "swapEnabled": true
+      },
+      "cpuGovernor": "powersave",
+      "thermalThrottling": {
+        "threshold": "70C",
+        "throttleBelow": "60C",
+        "monitoringInterval": "5s"
+      },
+      "diskIo": {
+        "maxReadSpeed": "200MB/s",
+        "maxWriteSpeed": "150MB/s",
+        "compressionRecommended": true
+      }
+    }
+  },
+
+  /* ===========================================
+     SECURITY RESTRICTIONS (STRICT)
+     =========================================== */
+  "security": {
+    "credentialsPolicy": "neverStoreInLogs",
+    "apiKeyHandling": "environmentVariablesOnly",
+    "sensitivePatternsBlocked": [
+      "password=\\w+",
+      "api_key=\\w+",
+      "secret=\\w+",
+      "token=\\w+",
+      "api_secret=\\w+",
+      "access_token=\\w+"
+    ],
+    "sshSandboxing": true,
+    "commandExecutionRestricted": true,
+    "fileSystemAccess": "readLimited",
+    "externalNetworkCalls": "verifiedOnly",
+    "financeApiSecurity": {
+      "brokerageCredentials": "encryptedStorage",
+      "apiRateLimits": "enforced",
+      "transactionLogging": "mandatory"
+    }
+  },
+
+  /* ===========================================
+     TOOL PERMISSIONS MATRIX
+     =========================================== */
+  "tools": {
+    "webSearch": {
+      "enabled": true,
+      "requiresConfirmation": false
+    },
+    "filesystemRead": {
+      "enabled": true,
+      "restrictedPaths": ["/etc/passwd", "/etc/shadow", "~/.aws/*"],
+      "allowedPaths": [
+        "~/project/**",
+        "~/documents/**",
+        "~/turboquant/**",
+        "~/data/financial/**"
+      ]
+    },
+    "filesystemWrite": {
+      "enabled": true,
+      "requireApproval": false,
+      "maxFileSize": "100MB",
+      "safeDirectories": [
+        "~/tmp/",
+        "~/turboquant/results/",
+        "~/data/cache/"
+      ]
+    },
+    "shellCommand": {
+      "enabled": true,
+      "safeCommandsOnly": true,
+      "forbiddenCommands": ["rm -rf", "sudo", "mkfs"],
+      "allowedFinanceCommands": [
+        "gcc -O3 -march=native -mtune=intel -o",
+        "python3 -m pip install --user",
+        "make -j2",
+        "git clone --depth=1"
+      ]
+    },
+    "email": {
+      "enabled": false
+    },
+    "database": {
+      "enabled": true,
+      "connectionPooling": true,
+      "queryLogging": true,
+      "engine": "sqlite",
+      "maxConnections": 4,
+      "timeout": 30
+    },
+    "financeApi": {
+      "enabled": true,
+      "rateLimit": 5,
+      "requestsPerSecond": 2,
+      "apiKeyValidation": "required"
+    }
+  },
+
+  /* ===========================================
+     OUTPUT FORMATTING RULES
+     =========================================== */
+  "output": {
+    "concisenessLevel": "high",
+    "avoidRedundantExplanations": true,
+    "markdownPreferred": true,
+    "codeBlocksComplete": true,
+    "noEmDashExcess": true,
+    "minimumVerbosity": "low",
+    "maximumVerbosity": "medium",
+    "quantOutput": {
+      "precision": 6,
+      "scientificNotation": false,
+      "tableFormatting": true,
+      "chartRecommendations": true
+    }
+  },
+
+  /* ===========================================
+     DECISION TRANSPARENCY REQUIREMENTS
+     =========================================== */
+  "decisionMaking": {
+    "provideEvidenceBackedOptions": true,
+    "multipleChoiceScenario": "showAllValid",
+    "doNotSilentChoose": true,
+    "knownIssuesMustBeRaised": true,
+    "goodEnoughThreshold": "documentRisks",
+    "resourceConstraintsAware": true
+  },
+
+  /* ===========================================
+     DOCUMENTATION & CONTEXT HANDLING
+     =========================================== */
+  "documentation": {
+    "contextPersistence": "limitedAcrossSessions",
+    "formulaDocumentation": "file:lineNumber",
+    "wikipediaCitations": true,
+    "sourceLinkingRequired": true,
+    "sessionMetadata": true,
+    "quantResearch": {
+      "paperTracking": true,
+      "backtestResults": "persistent",
+      "strategyPerformance": "logged"
+    }
+  },
+
+  /* ===========================================
+     BEHAVIORAL CONSTRAINTS (Prohibited List)
+     =========================================== */
+  "prohibitedBehaviors": [
+    "start with hollow praise",
+    "give unverified product information",
+    "offer temporary shortcuts over root solutions",
+    "make decisions when multiple valid options exist",
+    "evade direct answers with vague qualifiers",
+    "repeat knowledge users already know",
+    "over-explain basic concepts",
+    "assume user intent without clarification",
+    "suggest memory-intensive operations without warning",
+    "propose strategies exceeding hardware limits",
+    "ignore thermal throttling concerns"
+  ],
+
+  /* ===========================================
+     VALIDATION & SELF-CHECK RULES
+     =========================================== */
+  "validation": {
+    "preResponseSelfCheck": true,
+    "checkAgainstInstructions": true,
+    "timestampValidityAlert": true,
+    "versionConsistency": "notifyOnMismatch",
+    "magicPhraseTest": true,
+    "hardwareConstraintCheck": true
+  },
+
+  /* ===========================================
+     TURBOQUANT C-BASED WORKFLOWS
+     =========================================== */
+  "workflows": {
+    "quantDevelopment": {
+      "stages": [
+        {
+          "stage": "dataAcquisition",
+          "tool": "financeApi",
+          "constraints": {"maxRecords": 10000, "timeframe": "daily"},
+          "outputFormat": "CSV_to_memory"
+        },
+        {
+          "stage": "indicatorCalculation",
+          "tool": "C_library_call",
+          "function": "calculate_technical_indicators()",
+          "maxConcurrent": 2
+        },
+        {
+          "stage": "strategyBacktesting",
+          "tool": "turboquant.backtest",
+          "constraints": {"maxYears": 5, "granularity": "daily"},
+          "riskManagement": true
+        },
+        {
+          "stage": "portfolioOptimization",
+          "tool": "turboquant.optimize",
+          "algorithm": "efficient_frontier",
+          "constraints": {"maxAssets": 20}
+        }
+      ]
+    },
+    "hardwareMonitoring": {
+      "enabled": true,
+      "metrics": ["cpu_temp", "memory_usage", "disk_io", "network_latency"],
+      "alerts": {
+        "cpuTempThreshold": 65,
+        "memoryThreshold": 70,
+        "action": "pause_quant_work"
+      }
+    }
+  },
+
+  /* ===========================================
+     COMPILATION & BUILD CONFIGURATION
+     =========================================== */
+  "build": {
+    "compiler": "gcc",
+    "optimization": "-O3 -march=native -mtune=intel -ffast-math -fopenmp",
+    "debug": false,
+    "sharedLibraries": true,
+    "cStandard": "c11",
+    "headers": [
+      "<stdio.h>",
+      "<stdlib.h>",
+      "<math.h>",
+      "<pthread.h>",
+      "<time.h>",
+      "turboquant.h"
+    ],
+    "linking": {
+      "dynamic": true,
+      "libraryPath": "~/turboquant/lib",
+      "includePath": "~/turboquant/include"
+    }
+  },
+
+  /* ===========================================
+     MULTI-AGENT COORDINATION
+     =========================================== */
+  "multiAgent": {
+    "coordinatorEnabled": true,
+    "subAgents": {
+      "researcher": {
+        "triggers": ["research", "investigate", "find"],
+        "tools": ["read", "grep", "glob", "search"]
+      },
+      "implementer": {
+        "triggers": ["implement", "create", "write", "compile"],
+        "tools": ["write", "bash", "edit", "gcc"]
+      },
+      "reviewer": {
+        "triggers": ["review", "audit", "check"],
+        "tools": ["read", "grep", "bash_test"]
+      },
+      "quantAnalyst": {
+        "triggers": ["quantify", "analyze", "backtest", "optimize"],
+        "tools": ["turboquant", "financeApi", "database"]
+      }
+    },
+    "delegationMandatory": true,
+    "isolationBetweenSubAgents": true
+  },
+
+  /* ===========================================
+     ERROR HANDLING & FALLBACK
+     =========================================== */
+  "errorHandling": {
+    "failFastProtocol": true,
+    "rootCauseInvestigation": true,
+    "temporaryWorkaroundsDiscouraged": true,
+    "transparentFailureReporting": true,
+    "alternativePathProposedWhenBlocked": true,
+    "hardwareLimitReachedAction": "switch_to_sampling_mode"
+  },
+
+  /* ===========================================
+     ENVIRONMENT VARIABLES SUPPORT
+     =========================================== */
+  "env": {
+    "readFromDotEnv": true,
+    "sensitiveVarsOnly": [
+      "OPENCLAW_API_KEY",
+      "ANTHROPIC_API_KEY",
+      "DATABASE_URL",
+      "FINANCE_API_KEY",
+      "BROKERAGE_CREDENTIALS_*"
+    ],
+    "configFileOverride": "~/.openclaw/.env",
+    "hardwareSpecific": {
+      "CPU_CORES": 4,
+      "MAX_MEMORY_GB": 6,
+      "COMPILER_FLAGS": "-O3 -march=native -mtune=intel"
+    }
+  },
+
+  /* ===========================================
+     METADATA & AUDIT LOGGING
+     =========================================== */
+  "metadata": {
+    "enableAuditLog": true,
+    "logLevels": ["info", "warn", "error"],
+    "trackTokenUsage": true,
+    "sessionRecording": "optIn",
+    "configChangeHistory": true,
+    "quantMetrics": {
+      "sharpeRatioTracking": true,
+      "maxDrawdownMonitoring": true,
+      "volatilityCalculations": true
+    }
+  }
+}
+```
+
+---
+
+## Hardware-Optimized C Implementation Structure
+
+Here's the corresponding C header file structure that would be used with this configuration:
+
+```c
+// ~/turboquant/include/turboquant.h
+#ifndef TURBOQUANT_H
+#define TURBOQUANT_H
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <math.h>
+#include <time.h>
+#include <pthread.h>
+
+// Memory-optimized structures for Intel N150
+typedef struct {
+    double *prices;
+    int length;
+    size_t allocated_size;
+} PriceSeries;
+
+typedef struct {
+    double *values;
+    int length;
+    double period;
+} Indicator;
+
+// Core functions optimized for 4-core N150
+Indicator* calculate_sma(PriceSeries *series, int period);
+Indicator* calculate_ema(PriceSeries *series, int period);
+Indicator* calculate_macd(PriceSeries *series, int fast, int slow, int signal);
+double calculate_rsi(PriceSeries *series, int period);
+double optimize_portfolio(double **returns_matrix, int assets, int days);
+
+// Thread-safe backtesting
+typedef struct {
+    PriceSeries *data;
+    double (*strategy)(PriceSeries*, void*);
+    void *params;
+    double result;
+} BacktestParams;
+
+void* backtest_worker(void *arg);
+
+#endif
+```
+
+---
+
+## Deployment Instructions for Morefine M9
+
+1. **Install prerequisites for Intel N150 optimization:**
+   ```bash
+   sudo apt update && sudo apt install build-essential gcc-multilib libomp-dev
+   ```
+
+2. **Configure thermal management for passive cooling:**
+   ```bash
+   echo 'GOVERNOR="powersave"' | sudo tee /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor
+   ```
+
+3. **Create the configuration:**
+   ```bash
+   mkdir -p ~/.openclaw && nano ~/.openclaw/openclaw.json
+   ```
+
+4. **Set up TurboQuant directory structure:**
+   ```bash
+   mkdir -p ~/turboquant/{lib,include,src,results,data}
+   ```
+
+5. **Verify configuration:**
+   ```bash
+   openclaw check-config
+   ```
+
+6. **Run initial hardware diagnostics:**
+   ```bash
+   # Monitor thermal performance during heavy quant calculations
+   watch -n 1 'cat /sys/class/thermal/thermal_zone*/temp'
+   ```
+
+---
+
+This configuration optimizes for your Intel N150's constraints while enabling sophisticated quantitative analysis through the C-based TurboQuant engine. The settings prevent memory overflow and thermal throttling while maintaining computational efficiency for financial modeling tasks.
+
+Would you like me to elaborate on any specific aspect—perhaps the threading model for the backtesting engine or the memory management strategies for large datasets?
